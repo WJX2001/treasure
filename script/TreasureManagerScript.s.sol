@@ -19,7 +19,7 @@ contract TreasureManagerScript is Script {
 
     function run() public {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
-        address deployerAddress = vm.addr(deployerPrivateKey); 
+        address deployerAddress = vm.addr(deployerPrivateKey);
         vm.startBroadcast(deployerPrivateKey);
         // 部署一个空的合约，用于占位合约
         emptyContract = new EmptyContract();
@@ -30,9 +30,7 @@ contract TreasureManagerScript is Script {
             "" // 初始化调用数据（暂时不调用初始化函数）
         );
 
-        treasureManager = TreasureManager(
-            payable(address(proxyTreasureManager))
-        );
+        treasureManager = TreasureManager(payable(address(proxyTreasureManager)));
 
         // 部署了一个新的合约
         treasureManagerImplementation = new TreasureManager();
@@ -45,26 +43,16 @@ contract TreasureManagerScript is Script {
             ITransparentUpgradeableProxy(address(treasureManager)),
             address(treasureManagerImplementation),
             // 合约初始化
-            abi.encodeWithSelector(
-                TreasureManager.initialize.selector,
-                msg.sender,
-                msg.sender,
-                msg.sender
-            )
+            abi.encodeWithSelector(TreasureManager.initialize.selector, msg.sender, msg.sender, msg.sender)
         );
 
         console.log("address=====", address(treasureManager));
-        console.log(
-            "treasureManagerProxyAdmin=====",
-            address(treasureManagerProxyAdmin)
-        );
+        console.log("treasureManagerProxyAdmin=====", address(treasureManagerProxyAdmin));
 
         vm.stopBroadcast();
     }
 
-    function getProxyAdminAddress(
-        address proxy
-    ) internal view returns (address) {
+    function getProxyAdminAddress(address proxy) internal view returns (address) {
         address CHEATCODE_ADDRESS = 0x7109709ECfa91a80626fF3989D68f67F5b1DD12D;
         Vm vm = Vm(CHEATCODE_ADDRESS);
 

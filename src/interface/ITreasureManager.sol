@@ -6,31 +6,17 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 interface ITreasureManager {
     function depositETH() external payable returns (bool);
 
-    function depositERC20(
-        IERC20 tokenAddress,
-        uint256 amount
-    ) external returns (bool);
+    function depositERC20(IERC20 tokenAddress, uint256 amount) external returns (bool);
 
-    function grantRewards(
-        address tokenAddress,
-        address receiptAddress,
-        uint256 amount
-    ) external;
+    function grantRewards(address tokenAddress, address receiptAddress, uint256 amount) external;
 
     function claimAllTokens() external;
 
     function claimToken(address tokenAddress) external;
 
-    function withdrawETH(
-        address payable withdrawAddress,
-        uint256 amount
-    ) external payable returns (bool);
+    function withdrawETH(address payable withdrawAddress, uint256 amount) external payable returns (bool);
 
-    function withdrawERC20(
-        IERC20 tokenAddress,
-        address withdrawAddress,
-        uint256 amount
-    ) external returns (bool);
+    function withdrawERC20(IERC20 tokenAddress, address withdrawAddress, uint256 amount) external returns (bool);
 
     function setTokenWhiteList(address tokenAddress) external;
 
